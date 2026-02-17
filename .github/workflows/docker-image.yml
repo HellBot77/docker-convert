@@ -39,6 +39,9 @@ jobs:
           repository: ${{ env.SOURCE_REPOSITORY }}
           ref: ${{ needs.get-tag.outputs.tag }}
           submodules: recursive
+      - name: Apply patch
+        run: |
+          sed -i 's|oven/bun|--platform=$BUILDPLATFORM oven/bun|' docker/Dockerfile
       - name: Set Docker Hub username
         id: dockerhub-username
         run: echo "username=${DOCKERHUB_REPOSITORY%%/*}" >> $GITHUB_OUTPUT
